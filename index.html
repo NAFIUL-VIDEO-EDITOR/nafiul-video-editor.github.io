@@ -638,3 +638,44 @@ d.innerHTML='<svg viewBox="0 0 430 205" xmlns="http://www.w3.org/2000/svg" role=
 hero.insertBefore(d,hero.firstChild);
 })();
 </script>
+<!-- silhouette --><style>
+.bird svg{overflow:visible}
+.bird.critter svg path{opacity:1!important}
+.bird.critter svg path.wing-near{fill:#0d4f47!important;transform-box:fill-box;transform-origin:100% 100%;animation:wingNear .85s ease-in-out infinite alternate}
+.bird.critter svg path.wing-far{fill:#177e73!important;opacity:.8!important;transform-box:fill-box;transform-origin:0 100%;animation:wingFar .85s ease-in-out infinite alternate}
+.bird.critter svg path.bird-body{fill:#0a2b27!important}
+.bird.critter svg path.bird-tail{fill:#06231f!important}
+.bird.critter svg path.bird-belly{fill:#1a9a8a!important;opacity:.5!important}
+@keyframes wingNear{from{transform:rotate(7deg)}to{transform:rotate(-11deg)}}
+@keyframes wingFar{from{transform:rotate(-7deg)}to{transform:rotate(11deg)}}
+.branch-corner{width:min(470px,48vw)}
+.branch-corner .leaf-sway{transform-origin:0 50%}
+</style>
+<script>
+(function(){
+var birdSvg='<path class="wing-far" d="M45 27 C51 15 60 6 74 2 C65 10 57 19 52 28 C49 29 46 29 45 27 Z"/>'
++'<path class="bird-tail" d="M28 30 L8 42 L18 31 L6 29 L23 25 Z"/>'
++'<path class="bird-body" d="M23 31 C31 22 43 18 54 18 C59 18 63 20 65 22 L76 24 L65 27 C62 30 56 32 48 33 C38 34 27 34 23 31 Z"/>'
++'<path class="wing-near" d="M43 28 C37 14 26 4 8 0 C20 8 30 18 35 29 C38 30 42 30 43 28 Z"/>'
++'<path class="bird-belly" d="M35 31 C43 27 53 25 61 25 C55 30 43 33 35 31 Z"/>';
+document.querySelectorAll('.bird svg').forEach(function(s){s.setAttribute('viewBox','0 0 78 46');s.innerHTML=birdSvg;});
+var cols=['#0b3d37','#0f766e','#145c53','#1a8a7c','#082f2b'];
+var leaves=[[398,2,-38,1],[372,8,-72,.9],[346,16,-24,1.05],[322,24,-96,.85],[300,34,-40,1],[278,46,-80,.9],[254,56,-28,1],[232,68,-104,.85],[210,78,-44,.95],[188,88,-84,.85],[166,98,-30,.9],[144,106,-110,.8],[122,114,-48,.85],[100,122,-88,.75],[78,128,-36,.7],[330,30,30,.8],[286,8,-118,.8],[238,34,-134,.75],[196,52,-142,.7],[344,86,56,.75],[150,124,20,.7],[262,72,26,.75],[368,26,14,.85],[214,96,34,.7]];
+var leafSvg=leaves.map(function(l,i){return '<g transform="translate('+l[0]+' '+l[1]+') rotate('+l[2]+') scale('+l[3]+')"><g class="leaf-sway" style="animation-delay:'+(-i*.37)+'s"><path d="M0 0 C16 -6 34 -6 50 0 C34 4 16 4 0 0 Z" fill="'+cols[i%cols.length]+'" opacity=".92"/></g></g>';}).join('');
+function perch(x,y,s,flip,delay){return '<g transform="translate('+x+' '+y+') scale('+(flip?-s:s)+' '+s+')"><g class="bird-perch" style="animation-delay:'+delay+'s">'
++'<path d="M-4 -8 L-27 23 L-18 25 L2 -2 Z" fill="#06231f"/>'
++'<path d="M-10 0 C-16 -10 -15 -24 -6 -33 C0 -39 9 -39 13 -33 L25 -29 L14 -25 C15 -14 10 -4 2 0 Z" fill="#0a2b27"/>'
++'<path d="M-8 -28 C2 -26 8 -18 7 -7 C1 -13 -4 -20 -8 -28 Z" fill="#177e73" opacity=".9"/>'
++'<path d="M-2 0 L-2 7 M6 0 L6 7" stroke="#06231f" stroke-width="2" stroke-linecap="round" fill="none"/>'
++'</g></g>';}
+var branch=document.querySelector('.branch-corner svg');
+if(branch){branch.innerHTML=
+'<g class="fly-bird" fill="none" stroke="#0d4f47" stroke-width="2.4" stroke-linecap="round" opacity=".75"><path d="M46 38 Q57 27 68 36 Q79 27 90 35"/></g>'
++'<g class="fly-bird" style="animation-delay:-3s" fill="none" stroke="#177e73" stroke-width="2" stroke-linecap="round" opacity=".65"><path d="M108 20 Q116 12 124 19 Q132 12 140 18"/></g>'
++leafSvg
++'<g fill="#102e29"><path d="M330 34 C306 14 284 2 254 -6 C282 4 308 18 334 40 Z"/><path d="M268 64 C242 42 218 30 190 24 C218 36 244 50 272 72 Z"/><path d="M204 92 C182 114 158 128 130 136 C156 120 180 104 200 84 Z"/><path d="M316 44 C332 68 342 92 344 118 C336 92 326 68 310 50 Z"/></g>'
++'<path d="M432 -14 C372 12 326 34 268 62 C214 88 160 110 96 126 C72 132 48 136 24 138 C52 130 82 122 112 112 C176 92 232 66 292 38 C340 16 388 -2 432 6 Z" fill="#0b2420"/>'
++'<circle cx="306" cy="40" r="2.6" fill="#1a9a8a"/><circle cx="214" cy="80" r="2.2" fill="#177e73"/><circle cx="128" cy="112" r="2" fill="#1a9a8a"/>'
++perch(262,52,1,false,0)+perch(172,86,.78,false,-1.4)+perch(102,114,.6,true,-2.5);}
+})();
+</script>
