@@ -699,3 +699,12 @@ document.querySelectorAll('svg.critter.bird').forEach(function(s){s.setAttribute
 document.querySelectorAll('.wave-bg .bird svg').forEach(function(s){s.setAttribute('viewBox','0 0 24 12');s.innerHTML='<path d="M1 8 Q6 2 12 7 Q18 2 23 8" fill="none" stroke="#0d4f47" stroke-width="1.8" stroke-linecap="round"/>';});
 })();
 </script>
+<style>
+/* Clean portrait crop: face larger and centered, no dotted/bubble noise */
+.hero-frame{overflow:hidden!important}
+.hero-frame img{transform:scale(1.82)!important;transform-origin:50% 31%!important;object-position:50% 31%!important}
+.hero-frame:hover img{transform:scale(1.86)!important}
+img[alt="Nafiul Islam"]{object-view-box:inset(3% 18% 42% 18%);object-position:50% 30%!important}
+.bubble,.hero-dots{display:none!important}
+.hero::before{background-image:none!important}
+</style>
